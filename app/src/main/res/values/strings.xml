@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Hik Hot</string>
+    <string name="auth_tagline">Short video, zero limits.</string>
+    <string name="auth_subtitle">Create, discover, and connect through vertical cinema with transparent safety controls.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_feed">Feed</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_upload">Upload</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_profile">Profile</string>
+    <string name="tab_for_you">For You</string>
+    <string name="tab_following">Following</string>
+    <string name="upload_pick_video">Select Video (MP4 / WebM / MOV)</string>
+    <string name="upload_publish">Publish to Hik Hot</string>
+    <string name="empty_feed_title">No videos match yet</string>
+    <string name="empty_feed_hint">Follow creators or publish your first short video to fill this feed.</string>
+    <string name="content_policy_title">Content Policy &amp; Safety</string>
+    <string name="admin_dashboard_title">Admin Dashboard</string>
+</resources>

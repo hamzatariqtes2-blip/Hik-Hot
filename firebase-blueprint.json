@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile document stored without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "username": { "type": "string", "description": "Lowercase unique handle, 3-30 characters." },
+        "displayName": { "type": "string", "description": "Display name, 1-50 characters." },
+        "bio": { "type": "string", "description": "Profile bio, up to 200 characters." },
+        "avatarKey": { "type": "string", "description": "Bundled avatar key or style token." },
+        "photoUrl": { "type": "string", "description": "Optional HTTPS profile picture URL." },
+        "verified": { "type": "boolean", "description": "Admin-managed verification badge." },
+        "suspended": { "type": "boolean", "description": "Admin-managed suspension status." },
+        "sensitiveContentPref": { "type": "string", "enum": ["blur", "show", "hide"], "description": "User preference for sensitive content." },
+        "followersCount": { "type": "integer", "description": "Aggregate follower count." },
+        "followingCount": { "type": "integer", "description": "Aggregate following count." },
+        "likesCount": { "type": "integer", "description": "Aggregate received likes count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["uid", "username", "displayName", "verified", "suspended", "sensitiveContentPref", "followersCount", "followingCount", "likesCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner/admin isolated PII and blocklist document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "blockedUserIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "emailVerified", "blockedUserIds", "updatedAt"]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "Short-video post with metadata, format validation, visibility, and moderation status.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "creatorDisplayName": { "type": "string" },
+        "creatorAvatarKey": { "type": "string" },
+        "creatorPhotoUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "category": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "mimeType": { "type": "string", "enum": ["video/mp4", "video/webm", "video/quicktime"] },
+        "videoUrl": { "type": "string" },
+        "posterKey": { "type": "string" },
+        "audioTitle": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "fileSizeMb": { "type": "number" },
+        "sensitive": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "hidden", "removed", "appealed"] },
+        "moderationNote": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorUsername", "creatorDisplayName", "caption", "hashtags", "category", "visibility", "mimeType", "posterKey", "audioTitle", "durationSec", "fileSizeMb", "sensitive", "status", "likesCount", "commentsCount", "sharesCount", "viewsCount", "createdAt", "updatedAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "Per-user like edge inside a video subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment document with denormalized visibility metadata to avoid list get() lookups.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "videoVisibility": { "type": "string", "enum": ["public", "private"] },
+        "videoCreatorId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "videoVisibility", "videoCreatorId", "authorId", "authorUsername", "authorDisplayName", "text", "createdAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Follower / following relationship record.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetUserId", "actorUsername", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User activity or moderation notification.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "moderation", "system"] },
+        "message": { "type": "string" },
+        "videoId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "message", "read", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User-submitted report for policy review and transparent moderation.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["video", "user", "comment"] },
+        "targetId": { "type": "string" },
+        "targetCreatorId": { "type": "string" },
+        "reason": { "type": "string", "enum": ["illegal_content", "non_consensual_imagery", "child_safety", "credible_threat", "spam_or_bot", "harassment", "misleading_sensitive", "other"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "resolved_removed", "resolved_restored", "dismissed"] },
+        "resolutionNote": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationRecord": {
+      "title": "ModerationRecord",
+      "description": "Immutable moderation decision, appeal, suspension, and admin audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["admin", "creator"] },
+        "targetUserId": { "type": "string" },
+        "targetVideoId": { "type": "string" },
+        "actionType": { "type": "string", "enum": ["video_removed", "video_hidden", "video_restored", "user_suspended", "user_reinstated", "report_dismissed", "settings_updated", "appeal_submitted", "appeal_approved", "appeal_denied"] },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorRole", "targetUserId", "actionType", "reason", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Admin-configurable upload capacity and safety policy settings.",
+      "type": "object",
+      "properties": {
+        "maxFileSizeMb": { "type": "integer" },
+        "maxDurationSec": { "type": "integer" },
+        "allowedFormats": { "type": "array" },
+        "rateLimitPerHour": { "type": "integer" },
+        "requireReviewForSensitive": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maxFileSizeMb", "maxDurationSec", "allowedFormats", "rateLimitPerHour", "requireReviewForSensitive", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public creator profiles." },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Private PII and blocklist." },
+    "/users/{userId}/followers/{followerId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Follower edges." },
+    "/users/{userId}/following/{targetId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Following edges." },
+    "/users/{userId}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Per-user notifications." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoPost" }, "description": "Short-video posts." },
+    "/videos/{videoId}/likes/{userId}": { "schema": { "$ref": "#/entities/VideoLike" }, "description": "Per-user likes." },
+    "/videos/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/VideoComment" }, "description": "Video comments." },
+    "/showcase_comments/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/VideoComment" }, "description": "Live public comments for featured editorial videos." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/ContentReport" }, "description": "User reports." },
+    "/moderation_records/{recordId}": { "schema": { "$ref": "#/entities/ModerationRecord" }, "description": "Moderation records and admin audit logs." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/PlatformSettings" }, "description": "Platform upload, safety settings, and early_verified blue-tick registry (max 5)." }
+  }
+}

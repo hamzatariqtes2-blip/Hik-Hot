@@ -1,0 +1,87 @@
+package com.example.data.repository
+
+import com.example.data.model.VideoPost
+import com.google.firebase.Timestamp
+
+object ShowcaseContent {
+    val starterVideos: List<VideoPost> = listOf(
+        VideoPost(
+            id = "showcase_neon_dance",
+            creatorId = "hikhot_editorial_1",
+            creatorUsername = "maya_moves",
+            creatorDisplayName = "Maya Chen",
+            creatorAvatarKey = "neon",
+            creatorVerified = true,
+            caption = "Midnight rain freestyle in the neon district. Turn sound up and feel the wet-pavement echo.",
+            hashtags = listOf("dance", "neon", "streetstyle", "hikhot"),
+            category = "Dance",
+            visibility = "public",
+            mimeType = "video/mp4",
+            posterKey = "neon",
+            audioTitle = "Rain Pulse — Kairo Beat",
+            durationSec = 28L,
+            fileSizeMb = 18.4,
+            sensitive = false,
+            status = "active",
+            likesCount = 12840L,
+            commentsCount = 342L,
+            sharesCount = 918L,
+            viewsCount = 94200L,
+            createdAt = Timestamp(1797600000, 0),
+            updatedAt = Timestamp(1797600000, 0),
+            showcaseOnly = true
+        ),
+        VideoPost(
+            id = "showcase_wok_fire",
+            creatorId = "hikhot_editorial_2",
+            creatorDisplayName = "Chef Tomas",
+            creatorUsername = "tomas_wok",
+            creatorAvatarKey = "culinary",
+            creatorVerified = true,
+            caption = "High-heat wok hei in 15 seconds. The secret is bone-dry noodles and wrist snap timing.",
+            hashtags = listOf("food", "wokhei", "streetfood", "cooking"),
+            category = "Food & Culinary",
+            visibility = "public",
+            mimeType = "video/mp4",
+            posterKey = "culinary",
+            audioTitle = "Kitchen Sizzle Live — Studio Tape",
+            durationSec = 19L,
+            fileSizeMb = 14.2,
+            sensitive = false,
+            status = "active",
+            likesCount = 9430L,
+            commentsCount = 215L,
+            sharesCount = 604L,
+            viewsCount = 68400L,
+            createdAt = Timestamp(1797590000, 0),
+            updatedAt = Timestamp(1797590000, 0),
+            showcaseOnly = true
+        ),
+        VideoPost(
+            id = "showcase_coastal_skate",
+            creatorId = "hikhot_editorial_3",
+            creatorUsername = "nico_carves",
+            creatorDisplayName = "Nico Morales",
+            creatorAvatarKey = "skate",
+            creatorVerified = true,
+            caption = "Last light over the coastal bowl. One clean grab before the ocean fog rolled in.",
+            hashtags = listOf("skate", "goldenhour", "coast", "sports"),
+            category = "Sports & Skate",
+            visibility = "public",
+            mimeType = "video/quicktime",
+            posterKey = "skate",
+            audioTitle = "Sunset Tides — Analog Drift",
+            durationSec = 24L,
+            fileSizeMb = 21.8,
+            sensitive = false,
+            status = "active",
+            likesCount = 15210L,
+            commentsCount = 419L,
+            sharesCount = 1230L,
+            viewsCount = 112600L,
+            createdAt = Timestamp(1797580000, 0),
+            updatedAt = Timestamp(1797580000, 0),
+            showcaseOnly = true
+        )
+    )
+}

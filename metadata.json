@@ -1,0 +1,6 @@
+{
+  "name": "Hik Hot",
+  "description": "Short-video social media platform with a vertical video feed, creator profiles, uploads, reporting, moderation, and role-based admin tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
